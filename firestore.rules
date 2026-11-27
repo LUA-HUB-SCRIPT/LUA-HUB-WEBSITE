@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Link yang dipublikasikan boleh dibaca semua pengunjung.
+    // Tidak ada akses tulis langsung dari browser; upload wajib lewat Cloud Function.
+    match /links/{linkId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+    // Status redeem hanya bisa dibaca pemilik akun. Tidak bisa diubah dari client.
+    match /access/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+  }
+}
