@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7192d">
+  <title>LUAHUB SHARE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">L</span><span>LUAHUB <b>SHARE</b></span></a>
+    <nav class="top-actions">
+      <a class="nav-btn" href="https://saweria.co/LUAHUBDONATE/wishlist/kursi-gaming-impian-2-ftqvq0" target="_blank" rel="noopener">Donate</a>
+      <a class="nav-btn" href="https://whatsapp.com/channel/0029VbDSpHuHgZWm4G291H16" target="_blank" rel="noopener">Saluran</a>
+      <button class="nav-btn primary" id="dashboardBtn">Dashboard</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> LINK SHARING PLATFORM</div>
+      <h1>Semua link.<br><span>Satu tempat.</span></h1>
+      <p>Temukan website, file, dan berbagai resource pilihan dari LUAHUB.</p>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama link, kategori, atau deskripsi..."></div>
+    </section>
+
+    <section class="section-head">
+      <div><div class="eyebrow red">KOLEKSI PUBLIK</div><h2>Jelajahi Link</h2></div>
+      <span class="count" id="linkCount">Memuat...</span>
+    </section>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="Semua">Semua</button>
+      <button class="filter" data-category="Website">Website</button>
+      <button class="filter" data-category="Download">Download</button>
+      <button class="filter" data-category="Script">Script</button>
+      <button class="filter" data-category="Lainnya">Lainnya</button>
+    </div>
+    <section class="link-grid" id="linkGrid"><div class="empty">Menghubungkan ke Firebase...</div></section>
+  </main>
+
+  <footer><span class="brand-mark small">L</span><span>© <span id="year"></span> LUAHUB SHARE</span><span class="footer-credit">CREDIT BY AHZA</span></footer>
+
+  <dialog id="dashboardDialog" class="modal">
+    <div class="modal-head"><div><div class="eyebrow red">MEMBER AREA</div><h2>Dashboard</h2></div><button class="icon-btn" id="closeDashboard" aria-label="Tutup">×</button></div>
+    <div id="authArea">
+      <p class="muted">Login dengan Google untuk memasukkan kode redeem dan membuka dashboard.</p>
+      <button class="wide-btn" id="loginBtn">Masuk dengan Google</button>
+    </div>
+    <div id="redeemArea" hidden>
+      <p class="muted" id="accountText"></p>
+      <div id="lockedArea">
+        <label for="redeemInput">Kode redeem</label>
+        <input id="redeemInput" type="password" autocomplete="off" placeholder="Masukkan kode redeem">
+        <button class="wide-btn" id="redeemBtn">Redeem akses</button>
+      </div>
+      <div id="unlockedArea" hidden>
+        <div class="success-note">Akses dashboard berhasil dibuka.</div>
+        <p class="muted">Akunmu sudah terverifikasi. Fitur upload tetap khusus admin.</p>
+        <button class="wide-btn secondary" id="openDashboardPage">Buka Dashboard</button>
+      </div>
+      <button class="text-btn" id="logoutBtn">Keluar</button>
+    </div>
+    <p class="status" id="modalStatus" role="status"></p>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
